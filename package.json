@@ -1,0 +1,60 @@
+{
+  "name": "discordjs-nextgen-db",
+  "version": "1.0.2",
+  "description": "Flexible, model-based database abstraction layer for discordjs-nextgen",
+  "license": "Apache-2.0",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "homepage": "https://discordjs-nextgen.vercel.app/docs/plugins/db",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/burakbehlull/discordjs-nextgen-db",
+    "directory": "nextgen-db"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:cjs && npm run build:esm",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "dev": "tsc --watch -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "discord",
+    "discordjs-nextgen",
+    "db",
+    "database",
+    "sqlite",
+    "mysql",
+    "mongoose"
+  ],
+  "peerDependencies": {
+    "discordjs-nextgen": ">=1.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.0.0",
+    "mysql2": "^3.9.7",
+    "mongoose": "^8.3.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.10",
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.5"
+  }
+}
